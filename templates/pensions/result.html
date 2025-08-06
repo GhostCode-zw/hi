@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Pension Calculation Result{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card result-card">
+            <div class="card-body text-center p-5">
+                <h2 class="mb-4">🎉 Calculation Complete!</h2>
+                
+                <div class="row g-4 mb-4">
+                    <div class="col-md-3">
+                        <div class="bg-white bg-opacity-20 rounded p-3">
+                            <h6 class="mb-1">Loan Amount</h6>
+                            <h4 class="mb-0">${{ calculation.amount }}</h4>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="bg-white bg-opacity-20 rounded p-3">
+                            <h6 class="mb-1">Tenure</h6>
+                            <h4 class="mb-0">{{ calculation.tenure }} months</h4>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="bg-white bg-opacity-20 rounded p-3">
+                            <h6 class="mb-1">Interest Rate</h6>
+                            <h4 class="mb-0">{{ calculation.interest_rate }}%</h4>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="bg-white bg-opacity-20 rounded p-3">
+                            <h6 class="mb-1">Monthly Payment</h6>
+                            <h4 class="mb-0 text-warning">${{ calculation.monthly_installment }}</h4>
+                        </div>
+                    </div>
+                </div>
+                
+                <p class="mb-4">
+                    <small>* Amount rounded up to nearest dollar for pension calculations</small>
+                </p>
+                
+                <div class="d-flex gap-3 justify-content-center">
+                    <a href="{% url 'pensions:calculator' %}" class="btn btn-light">
+                        New Calculation
+                    </a>
+                    <a href="{% url 'pensions:history' %}" class="btn btn-outline-light">
+                        View History
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
